@@ -1,0 +1,49 @@
+name: deskfonts
+description: Find installed font families and read individual font faces with Fontconfig, Core Text and DirectWrite in Flutter desktop apps.
+version: 0.1.0
+homepage: https://github.com/focale-editor/deskfonts
+repository: https://github.com/focale-editor/deskfonts
+
+topics:
+  - fonts
+  - typography
+  - desktop
+  - flutter-plugin
+  - opentype
+
+screenshots:
+  - description: 'DeskFonts package illustration. Typographic cap and baseline on a font specimen.'
+    path: screenshots/overview.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  textshaperlib: ^0.1.2
+
+dev_dependencies:
+  checks: ^0.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  release: ^0.2.0
+
+flutter:
+  plugin:
+    platforms:
+      linux:
+        dartPluginClass: DeskFontsLinux
+        dartFileName: src/linux.dart
+      macos:
+        pluginClass: DeskFontsPlugin
+      windows:
+        pluginClass: DeskFontsPluginCApi
+
+release:
+  changelog:
+    header: '# 📰 DeskFonts changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
